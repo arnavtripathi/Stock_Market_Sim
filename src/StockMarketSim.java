@@ -53,10 +53,10 @@ public class StockMarketSim {
                     sellStock(scanner);
                     break;
                 case "4":
-                    IO.println("Next day feature coming next.");
+                    advanceDay();
                     break;
                 case "5":
-                    IO.println("Portfolio feature coming next.");
+                    viewPortfolio();
                     break;
                 case "6":
                     IO.println("Simulation ended.");
@@ -230,5 +230,56 @@ public static void sellStock(Scanner scanner) {
             String.format("%.2f", cashBalance));
 }
 
+
+public static void advanceDay() {
+    if (currentDay < totalDays - 1) {
+        currentDay++;
+
+        IO.println("Advanced to the next trading day.");
+        IO.println("Current date: " + dates[currentDay]);
+
+        viewPrices();
+    } else {
+        IO.println("You have reached the last available trading day.");
+    }
+}
+
+
+public static void viewPortfolio() {
+    IO.println();
+    IO.println("===== YOUR PORTFOLIO =====");
+    IO.println("Date: " + dates[currentDay]);
+    IO.println("Available cash: $" +
+            String.format("%.2f", cashBalance));
+
+    double investmentsValue = 0;
+
+    for (int i = 0; i < tickers.length; i++) {
+        if (sharesOwned[i] > 0) {
+            double stockValue =
+                    sharesOwned[i] * prices[currentDay][i];
+
+            investmentsValue += stockValue;
+
+            IO.println(tickers[i] + ": " + sharesOwned[i] +
+                    " shares | Value: $" +
+                    String.format("%.2f", stockValue));
+        }
+    }
+
+    double totalValue = cashBalance + investmentsValue;
+    double profit = totalValue - 10000.00;
+    double returnPercent = (profit / 10000.00) * 100;
+
+    IO.println("----------------------------");
+    IO.println("Total investment value: $" +
+            String.format("%.2f", investmentsValue));
+    IO.println("Total portfolio value: $" +
+            String.format("%.2f", totalValue));
+    IO.println("Profit/Loss: $" +
+            String.format("%.2f", profit));
+    IO.println("Total return: " +
+            String.format("%.2f", returnPercent) + "%");
+}
 
 }
