@@ -50,7 +50,7 @@ public class StockMarketSim {
                     buyStock(scanner);
                     break;
                 case "3":
-                    IO.println("Sell feature coming next.");
+                    sellStock(scanner);
                     break;
                 case "4":
                     IO.println("Next day feature coming next.");
@@ -173,4 +173,62 @@ public class StockMarketSim {
         IO.println("Remaining cash: $" +
                 String.format("%.2f", cashBalance));
     }
+
+
+public static void sellStock(Scanner scanner) {
+    viewPrices();
+
+    IO.print("Enter stock ticker to sell: ");
+    String ticker = scanner.nextLine().trim().toUpperCase();
+
+    int stockIndex = -1;
+
+    for (int i = 0; i < tickers.length; i++) {
+        if (tickers[i].equals(ticker)) {
+            stockIndex = i;
+            break;
+        }
+    }
+
+    if (stockIndex == -1) {
+        IO.println("Invalid stock ticker.");
+        return;
+    }
+
+    IO.print("Enter number of shares to sell: ");
+
+    int amount;
+
+    try {
+        amount = Integer.parseInt(scanner.nextLine().trim());
+    } catch (NumberFormatException e) {
+        IO.println("Please enter a valid whole number.");
+        return;
+    }
+
+    if (amount <= 0) {
+        IO.println("You must sell at least one share.");
+        return;
+    }
+
+    if (amount > sharesOwned[stockIndex]) {
+        IO.println("You do not own enough shares.");
+        return;
+    }
+
+    double price = prices[currentDay][stockIndex];
+    double totalSale = price * amount;
+
+    cashBalance += totalSale;
+    sharesOwned[stockIndex] -= amount;
+
+    IO.println("Sale successful!");
+    IO.println("Sold " + amount + " shares of " + ticker);
+    IO.println("Total received: $" +
+            String.format("%.2f", totalSale));
+    IO.println("Cash balance: $" +
+            String.format("%.2f", cashBalance));
+}
+
+
 }
