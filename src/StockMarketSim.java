@@ -59,6 +59,8 @@ public class StockMarketSim {
                     viewPortfolio();
                     break;
                 case "6":
+                    viewPortfolio();
+                    compareBenchmark();
                     IO.println("Simulation ended.");
                     running = false;
                     break;
@@ -281,5 +283,54 @@ public static void viewPortfolio() {
     IO.println("Total return: " +
             String.format("%.2f", returnPercent) + "%");
 }
+
+
+public static void compareBenchmark() {
+    // SPY is the fourth stock in CSV (index 3).
+    // Compare buying and holding SPY with our portfolio.
+    int spyIndex = 3;
+
+    double startingSpyPrice = prices[0][spyIndex];
+    double currentSpyPrice = prices[currentDay][spyIndex];
+
+    double benchmarkReturn =
+            ((currentSpyPrice - startingSpyPrice)
+                    / startingSpyPrice) * 100;
+
+    // Calculate the current value of all owned shares.
+    double portfolioValue = cashBalance;
+
+    for (int i = 0; i < tickers.length; i++) {
+        portfolioValue +=
+                sharesOwned[i] * prices[currentDay][i];
+    }
+
+    double portfolioReturn =
+            ((portfolioValue - 10000.00) / 10000.00) * 100;
+
+    double difference = portfolioReturn - benchmarkReturn;
+
+    IO.println();
+    IO.println("===== MARKET COMPARISON =====");
+
+    IO.println("Your portfolio return: " +
+            String.format("%.2f", portfolioReturn) + "%");
+
+    IO.println("S&P 500 (SPY) return: " +
+            String.format("%.2f", benchmarkReturn) + "%");
+
+    if (difference > 0) {
+        IO.println("You outperformed the benchmark by " +
+                String.format("%.2f", difference) +
+                " percentage points.");
+    } else if (difference < 0) {
+        IO.println("You underperformed the benchmark by " +
+                String.format("%.2f", -difference) +
+                " percentage points.");
+    } else {
+        IO.println("Your portfolio matched the benchmark.");
+    }
+}
+
 
 }
