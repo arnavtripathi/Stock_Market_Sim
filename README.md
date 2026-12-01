@@ -93,4 +93,4 @@ The simulator uses historical closing prices for educational purposes. It does n
 
 ## Demo
 
-Video walkthrough: To be added after recording.
+Video walkthrough: https://app.screencastify.com/watch/WPjwRvLQy94h02khsB8g
