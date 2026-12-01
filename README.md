@@ -1,7 +1,7 @@
 # Stock_Market_Sim
 
 ## Project Goal: 
-This project is a Java-based stock market simulator designed to help beginner investors understand how their investment decisions perform under different market conditions. Users can practice trading with historical stock data without risking real money or knowing future stock prices.
+The project uses real historical data about the closing prices for Apple, Microsoft, Alphabet, and SPY from Yahoo Finance, downloaded with the yfinance python lib. The dataset is from January to April 2024. It does not include fees, dividends, or taxes.
 
 ## MVP Features:
 Start with $10,000 in virtual money.
