@@ -80,16 +80,16 @@ The simulator uses historical closing prices for educational purposes. It does n
 
 ## Roadmap
 
-- ✅ Set up Java project and GitHub repository
-- ✅ Load historical stock prices from CSV files
-- ✅ Create interactive trading menu
-- ✅ Implement stock buying and selling
-- ✅ Add historical trading-day progression
-- ✅ Calculate portfolio value and returns
-- ✅ Compare performance against SPY
-- X Add stock price graphs
-- X Allow users to save and resume simulations
-- X Support additional stocks
+- Completed - Set up Java project and GitHub repository
+- Completed - Load historical stock prices from CSV files
+- Completed - Create interactive trading menu
+- Completed - Implement stock buying and selling
+- Completed - Add historical trading-day progression
+- Completed - Calculate portfolio value and returns
+- Completed - Compare performance against SPY
+- Future Pending - Add stock price graphs
+- Future Pending - Allow users to save and resume simulations
+- Future Pending - Support additional stocks
 
 ## Demo
 
